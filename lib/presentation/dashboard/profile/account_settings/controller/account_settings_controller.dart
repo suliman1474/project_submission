@@ -60,7 +60,7 @@ class AccountSettingsController extends GetxController {
         return FileImage(File(profileImageUrl.value));
       }
     } else {
-      return const AssetImage(AppAssets.userAvatar);
+      return const AssetImage(AppAssets.changePhoto);
     }
   }
 

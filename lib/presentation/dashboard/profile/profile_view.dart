@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_task/core/routes/app_pages.dart';
 import 'package:get/get.dart';
@@ -29,10 +31,19 @@ class ProfileView extends StatelessWidget {
             // User Header Section
             Row(
               children: [
-                const CircleAvatar(
-                  radius: 40,
-                  backgroundImage: AssetImage(AppAssets.userAvatar), // Replace with your asset
-                ),
+                Obx(() {
+                  final user = controller.user.value;
+                  final String? imagePath = user?.profileImageUrl;
+
+                  return CircleAvatar(
+                    radius: 40,
+                    backgroundColor: Colors.grey[900],
+                    // Logic: If path exists and file exists locally, show FileImage, else show AssetImage
+                    backgroundImage: (imagePath != null && imagePath.isNotEmpty && File(imagePath).existsSync())
+                        ? FileImage(File(imagePath)) as ImageProvider
+                        : const AssetImage(AppAssets.userAvatar),
+                  );
+                }),
                 const SizedBox(width: 16),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
